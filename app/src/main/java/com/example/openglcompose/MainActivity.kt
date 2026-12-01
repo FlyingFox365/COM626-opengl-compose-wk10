@@ -82,6 +82,42 @@ fun OpenGLWorld(modifier: Modifier, children: @Composable () -> Unit) {
 }
 
 @Composable
+fun Triangle(position: XYZ, colour: Color) {
+    ComposeNode<PrimitiveNode, GLApplier>(::PrimitiveNode) {
+        set(position) {
+            this.primitive = TrianglePrimitive(
+                position,
+                floatArrayOf(colour.red, colour.green, colour.blue)
+            )
+        }
+    }
+}
+
+@Composable
+fun Square(position: XYZ, colour: Color) {
+    ComposeNode<PrimitiveNode, GLApplier>(::PrimitiveNode) {
+        set(position) {
+            this.primitive = SquarePrimitive(
+                position,
+                floatArrayOf(colour.red, colour.green, colour.blue)
+            )
+        }
+    }
+}
+
+@Composable
+fun Cube(position: XYZ, colour: Color) {
+    ComposeNode<PrimitiveNode, GLApplier>(::PrimitiveNode) {
+        set(position) {
+            this.primitive = CubePrimitive(
+                position,
+                floatArrayOf(colour.red, colour.green, colour.blue)
+            )
+        }
+    }
+}
+
+@Composable
 fun OpenGLComposable(
     modifier: Modifier,
     primitives: List<Primitive> = mutableListOf()
