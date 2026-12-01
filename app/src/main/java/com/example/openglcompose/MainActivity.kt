@@ -78,7 +78,7 @@ fun OpenGLWorld(modifier: Modifier, children: @Composable () -> Unit) {
         }
     }
 
-    return OpenGLComposable(modifier)
+    return OpenGLComposable(modifier, applier.primitiveList.toList())
 }
 
 @Composable
