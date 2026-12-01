@@ -90,6 +90,9 @@ class OpenGLView(ctx: Context) : GLSurfaceView(ctx), GLSurfaceView.Renderer {
 
 
         // Render each primitive (TODO)
+        primitives.forEach {
+            it.render(gpu, refAVertex, refUColour)
+        }
 
     }
 

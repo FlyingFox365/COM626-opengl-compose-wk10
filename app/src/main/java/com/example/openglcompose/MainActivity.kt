@@ -87,7 +87,7 @@ fun Triangle(position: XYZ, colour: Color) {
         set(position) {
             this.primitive = TrianglePrimitive(
                 position,
-                floatArrayOf(colour.red, colour.green, colour.blue)
+                floatArrayOf(colour.red, colour.green, colour.blue, 1f)
             )
         }
     }
@@ -99,7 +99,7 @@ fun Square(position: XYZ, colour: Color) {
         set(position) {
             this.primitive = SquarePrimitive(
                 position,
-                floatArrayOf(colour.red, colour.green, colour.blue)
+                floatArrayOf(colour.red, colour.green, colour.blue, 1f)
             )
         }
     }
@@ -111,7 +111,7 @@ fun Cube(position: XYZ, colour: Color) {
         set(position) {
             this.primitive = CubePrimitive(
                 position,
-                floatArrayOf(colour.red, colour.green, colour.blue)
+                floatArrayOf(colour.red, colour.green, colour.blue, 1f)
             )
         }
     }
