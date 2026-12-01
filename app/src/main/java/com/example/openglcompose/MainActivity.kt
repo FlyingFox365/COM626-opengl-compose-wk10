@@ -122,5 +122,16 @@ fun OpenGLComposable(
     modifier: Modifier,
     primitives: List<Primitive> = mutableListOf()
 ) {
-    TODO("Not yet implemented")
+    AndroidView(
+        modifier = modifier,
+        factory = { ctx ->
+            OpenGLView(ctx)
+        },
+        update = {
+            it.queueEvent {
+                it.primitives.clear()
+                it.primitives.addAll(primitives)
+            }
+        }
+    )
 }
