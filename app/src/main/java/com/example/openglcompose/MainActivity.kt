@@ -51,6 +51,24 @@ class MainActivity : ComponentActivity() {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Column(modifier = Modifier.padding(innerPadding)) {
                        // Add your OpenGL composable hierarchy here...
+                        OpenGLWorld(modifier = Modifier) {
+                            Triangle(
+                                position = XYZ(0f, 0f, -3f),
+                                colour = Color.Red
+                            )
+                            Triangle(
+                                position = XYZ(-2f, 0f, -6f),
+                                colour = Color.Yellow
+                            )
+                            Square(
+                                position = XYZ(1f, 0f, -5f),
+                                colour = Color.Green
+                            )
+                            Cube(
+                                position = XYZ(-2f, 2f, -10f),
+                                colour = Color.Blue
+                            )
+                        }
                     }
                 }
             }

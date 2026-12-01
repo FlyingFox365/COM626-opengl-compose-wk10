@@ -88,8 +88,6 @@ class OpenGLView(ctx: Context) : GLSurfaceView(ctx), GLSurfaceView.Renderer {
         gpu.sendMatrix(refUView, viewMatrix)
         gpu.sendMatrix(refUProj, projectionMatrix)
 
-
-        // Render each primitive (TODO)
         primitives.forEach {
             it.render(gpu, refAVertex, refUColour)
         }
