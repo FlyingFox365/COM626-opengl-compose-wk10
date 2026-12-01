@@ -3,23 +3,31 @@ package com.example.openglcompose
 import androidx.compose.runtime.AbstractApplier
 
 class GLApplier(root: Node) : AbstractApplier<Node>(root) {
+    val primitiveList = mutableListOf<Primitive>()
+
     override fun insertTopDown(index: Int, instance: Node) {
-        TODO("Not yet implemented")
+        current.children.add(index, instance)
     }
 
-    override fun insertBottomUp(index: Int, instance: Node) {
-        TODO("Not yet implemented")
-    }
+    override fun insertBottomUp(index: Int, instance: Node) { }
 
     override fun remove(index: Int, count: Int) {
-        TODO("Not yet implemented")
+        current.children.remove(index, count)
     }
 
     override fun move(from: Int, to: Int, count: Int) {
-        TODO("Not yet implemented")
+        current.children.move(from, to, count)
     }
 
     override fun onClear() {
-        TODO("Not yet implemented")
+        current.children.clear()
+    }
+
+    override fun onEndChanges() {
+        val primitives = root.getNodes().filterIsInstance<PrimitiveNode>().mapNotNull {
+            it.primitive
+        }
+        primitiveList.clear()
+        primitiveList.addAll(primitives)
     }
 }
