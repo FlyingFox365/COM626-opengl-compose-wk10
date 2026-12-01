@@ -57,3 +57,34 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
+@Composable
+fun OpenGLWorld(modifier: Modifier, children: @Composable () -> Unit) {
+    val root = remember { Node() }
+    val applier = remember { GLApplier(root) }
+
+    val parentContext = rememberCompositionContext()
+
+    val composition = remember(parentContext) {
+        Composition(
+            applier,
+            parentContext
+        )
+    }
+    composition.setContent(children)
+    DisposableEffect(composition) {
+        onDispose {
+            composition.dispose()
+        }
+    }
+
+    return OpenGLComposable(modifier)
+}
+
+@Composable
+fun OpenGLComposable(
+    modifier: Modifier,
+    primitives: List<Primitive> = mutableListOf()
+) {
+    TODO("Not yet implemented")
+}
